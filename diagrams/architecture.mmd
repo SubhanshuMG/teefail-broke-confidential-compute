@@ -1,0 +1,13 @@
+%% Generated. Hardware-rooted trust stack for TEE.Fail broke confidential compute. What is still safe to run in a TEE in 2026?.
+flowchart TB
+    classDef hw fill:#171923,stroke:#64748b,color:#cbd5e1
+    classDef boot fill:#1f2a37,stroke:#93c5fd,color:#dbeafe
+    classDef os fill:#1f2a37,stroke:#fcd34d,color:#fef3c7
+    classDef trust fill:#1f2a37,stroke:#6ee7b7,color:#bbf7d0
+    TPM["TPM 2.0 (root of trust)"]:::hw
+    UEFI["UEFI measured boot (PCR 0-7)"]:::boot
+    OS["Linux IMA / EVM"]:::os
+    SPIRE["SPIRE node attestor (TPM plugin)"]:::trust
+    SVID["Workload SVID"]:::trust
+    WL["Workload"]:::trust
+    TPM --> UEFI --> OS --> SPIRE --> SVID --> WL

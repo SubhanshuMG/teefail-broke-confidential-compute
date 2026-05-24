@@ -1,0 +1,15 @@
+digraph G {
+  rankdir="TB";
+  bgcolor="transparent";
+  node [fontname="Helvetica", fontsize=14, shape=box, style="filled,rounded", fillcolor="#1a1e27", color="#8892b0", fontcolor="#ffffff", penwidth=2];
+  edge [fontname="Helvetica", fontsize=11, color="#7b8296", fontcolor="#cfd6e4", penwidth=1.4, arrowsize=0.8];
+  graph [fontname="Helvetica", fontsize=12, fontcolor="#cfd6e4", style="rounded", bgcolor="transparent", color="#3a4055"];
+  compound=true;
+  "TPM" [label="\"TPM 2.0 (root of trust)\"", shape=box, style="filled,rounded" fillcolor="#171923" color="#64748b" fontcolor="#cbd5e1" penwidth=2];
+  "UEFI" [label="\"UEFI measured boot (PCR 0-7)\"", shape=box, style="filled,rounded" fillcolor="#1f2a37" color="#93c5fd" fontcolor="#dbeafe" penwidth=2];
+  "OS" [label="\"Linux IMA / EVM\"", shape=box, style="filled,rounded" fillcolor="#1f2a37" color="#fcd34d" fontcolor="#fef3c7" penwidth=2];
+  "SPIRE" [label="\"SPIRE node attestor (TPM plugin)\"", shape=box, style="filled,rounded" fillcolor="#1f2a37" color="#6ee7b7" fontcolor="#bbf7d0" penwidth=2];
+  "SVID" [label="\"Workload SVID\"", shape=box, style="filled,rounded" fillcolor="#1f2a37" color="#6ee7b7" fontcolor="#bbf7d0" penwidth=2];
+  "WL" [label="\"Workload\"", shape=box, style="filled,rounded" fillcolor="#1f2a37" color="#6ee7b7" fontcolor="#bbf7d0" penwidth=2];
+  "TPM" -> "UEFI" [style="solid"];
+}

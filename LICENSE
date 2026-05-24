@@ -1,0 +1,18 @@
+This repository is dual-licensed.
+
+Prose content (article.md, references.md, any Markdown in diagrams/)
+is licensed under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0). See LICENSE-prose for the full text.
+
+Code content (anything under code/, any standalone scripts, and any
+YAML / shell / Python snippets) is licensed under the MIT License.
+See LICENSE-code for the full text.
+
+Cover images and generated diagrams are licensed under CC BY 4.0.
+
+Attribution:
+  Subhanshu Mohan Gupta, "The Intelligent Infrastructure Playbook"
+  https://blogs.subhanshumg.com
+
+When in doubt, attribute the author and link back to the canonical
+URL of the article.

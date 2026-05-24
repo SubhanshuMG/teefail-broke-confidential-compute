@@ -1,0 +1,22 @@
+      cff-version: 1.2.0
+      message: >
+        If you reference this article, please cite it using the metadata
+        below.
+      title: "TEE.Fail broke confidential compute. What is still safe to run in a TEE in 2026?"
+      abstract: "Part of The Intelligent Infrastructure Playbook. Category: DevSecOps."
+      type: article
+      authors:
+        - family-names: Gupta
+          given-names: Subhanshu Mohan
+          email: subhanshugupta0@gmail.com
+          website: https://blogs.subhanshumg.com
+      date-released: "2026-04-24"
+      url: "https://blogs.subhanshumg.com/teefail-broke-confidential-compute"
+      repository-code: "https://github.com/SubhanshuMG/teefail-broke-confidential-compute"
+      license: CC-BY-4.0
+      keywords:
+        - confidential-compute
+- tee
+- sgx
+- tdx
+- sev

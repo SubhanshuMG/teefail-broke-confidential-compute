@@ -1,0 +1,25 @@
+digraph G {
+  rankdir="TB";
+  bgcolor="transparent";
+  node [fontname="Helvetica", fontsize=14, shape=box, style="filled,rounded", fillcolor="#1a1e27", color="#8892b0", fontcolor="#ffffff", penwidth=2];
+  edge [fontname="Helvetica", fontsize=11, color="#7b8296", fontcolor="#cfd6e4", penwidth=1.4, arrowsize=0.8];
+  graph [fontname="Helvetica", fontsize=12, fontcolor="#cfd6e4", style="rounded", bgcolor="transparent", color="#3a4055"];
+  compound=true;
+  "Q1" [label="Workload handles keys or sensitive data?", shape=diamond, style="filled,rounded" fillcolor="#1a1e27" color="#8892b0" fontcolor="#ffffff" penwidth=2];
+  "Q2" [label="Physical access threat present?", shape=diamond, style="filled,rounded" fillcolor="#1a1e27" color="#8892b0" fontcolor="#ffffff" penwidth=2];
+  "WARN" [label="TEE.Fail applies; reconsider TEE use", shape=box, style="filled,rounded" fillcolor="#1a1e27" color="#8892b0" fontcolor="#ffffff" penwidth=2];
+  "Q3" [label="Remote attestation plumbed?", shape=diamond, style="filled,rounded" fillcolor="#1a1e27" color="#8892b0" fontcolor="#ffffff" penwidth=2];
+  "FIX3" [label="Add platform attestation API", shape=box, style="filled,rounded" fillcolor="#1a1e27" color="#8892b0" fontcolor="#ffffff" penwidth=2];
+  "Q4" [label="SVID chains back to TPM?", shape=diamond, style="filled,rounded" fillcolor="#1a1e27" color="#8892b0" fontcolor="#ffffff" penwidth=2];
+  "FIX4" [label="Deploy SPIRE TPM node attestor", shape=box, style="filled,rounded" fillcolor="#1a1e27" color="#8892b0" fontcolor="#ffffff" penwidth=2];
+  "OK" [label="Trust stack wired end-to-end", shape=box, style="filled,rounded" fillcolor="#1a1e27" color="#8892b0" fontcolor="#ffffff" penwidth=2];
+  "NONE" [label="No hardware-rooted trust needed", shape=box, style="filled,rounded" fillcolor="#1a1e27" color="#8892b0" fontcolor="#ffffff" penwidth=2];
+  "Q1" -> "Q2" [style="solid"];
+  "Q2" -> "WARN" [style="solid"];
+  "Q2" -> "Q3" [style="solid"];
+  "Q3" -> "FIX3" [style="solid"];
+  "Q3" -> "Q4" [style="solid"];
+  "Q4" -> "FIX4" [style="solid"];
+  "Q4" -> "OK" [style="solid"];
+  "Q1" -> "NONE" [style="solid"];
+}

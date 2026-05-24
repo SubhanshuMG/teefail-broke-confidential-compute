@@ -1,0 +1,17 @@
+# TEE.Fail broke confidential compute. What is still safe to run in a TEE in 2026?
+# SPIRE server + agent config using the TPM node attestor.
+server:
+  plugins:
+    NodeAttestor "tpm_direct":
+      plugin_data:
+        ca_path: "/run/spire/server/tpm/ca_certs.pem"
+        ek_cert_path: "/run/spire/server/tpm/ek_certs.pem"
+        allow_self_signed_ca: false
+
+agent:
+  plugins:
+    NodeAttestor "tpm_direct":
+      plugin_data:
+        device_path: "/dev/tpmrm0"
+        owner_hierarchy_password: ""
+        endorsement_hierarchy_password: ""

@@ -1,0 +1,11 @@
+%% Generated. Decision tree for TEE.Fail broke confidential compute. What is still safe to run in a TEE in 2026?.
+flowchart TD
+    Q1{Workload handles keys or sensitive data?}
+    Q1 -- yes --> Q2{Physical access threat present?}
+    Q2 -- yes --> WARN[TEE.Fail applies; reconsider TEE use]
+    Q2 -- no --> Q3{Remote attestation plumbed?}
+    Q3 -- no --> FIX3[Add platform attestation API]
+    Q3 -- yes --> Q4{SVID chains back to TPM?}
+    Q4 -- no --> FIX4[Deploy SPIRE TPM node attestor]
+    Q4 -- yes --> OK[Trust stack wired end-to-end]
+    Q1 -- no --> NONE[No hardware-rooted trust needed]
